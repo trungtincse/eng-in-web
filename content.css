@@ -1,0 +1,11 @@
+mark.qh-mark {
+  background-color: var(--qh-color, #fff176) !important;
+  color: #1a1a1a !important;
+  padding: 0 1px !important;
+  margin: 0 !important;
+  border-radius: 3px !important;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.18) !important;
+  cursor: help !important;
+  font: inherit !important;
+  text-decoration: inherit !important;
+}

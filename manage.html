@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cụm từ đã lưu – Term Highlighter</title>
+  <link rel="icon" href="icons/icon32.png">
+  <link rel="stylesheet" href="manage.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-row">
+      <img src="icons/icon48.png" alt="" class="logo">
+      <div class="titles">
+        <h1>Cụm từ đã lưu</h1>
+        <p id="stats" class="muted"></p>
+      </div>
+      <label class="toggle">
+        <span>Highlight</span>
+        <span class="switch">
+          <input type="checkbox" id="enabled" checked>
+          <span class="slider"></span>
+        </span>
+      </label>
+    </div>
+    <div class="wrap toolbar">
+      <input id="search" type="search" placeholder="Tìm cụm từ, định nghĩa hoặc link…  ( / )">
+      <select id="sort" title="Sắp xếp">
+        <option value="updated">Mới cập nhật</option>
+        <option value="created">Mới lưu</option>
+        <option value="oldest">Cũ nhất</option>
+        <option value="az">A → Z</option>
+        <option value="za">Z → A</option>
+      </select>
+      <div id="colorFilter" class="chips" title="Lọc theo màu"></div>
+      <span class="sp"></span>
+      <button id="importBtn" class="btn">Nhập JSON</button>
+      <button id="exportBtn" class="btn">Xuất JSON</button>
+      <button id="addBtn" class="btn primary">+ Thêm cụm từ</button>
+      <input id="importFile" type="file" accept="application/json,.json" hidden>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <p id="status" class="status" hidden></p>
+    <div id="grid" class="grid"></div>
+    <div id="empty" class="empty" hidden></div>
+  </main>
+
+  <dialog id="dialog">
+    <form id="form" method="dialog" autocomplete="off">
+      <h2 id="formTitle">Thêm cụm từ</h2>
+      <label>Cụm từ
+        <input name="term" required maxlength="200">
+      </label>
+      <label>Định nghĩa / ghi chú
+        <textarea name="definition" rows="7" placeholder="Nghĩa, ví dụ, ghi chú…"></textarea>
+      </label>
+      <label>Đường link
+        <input name="link" placeholder="https://…">
+      </label>
+      <label>Màu highlight
+        <div id="colors" class="colors"></div>
+      </label>
+      <p id="formErr" class="err" hidden></p>
+      <div class="actions">
+        <span class="muted small">Ctrl+Enter để lưu</span>
+        <span class="sp"></span>
+        <button type="button" id="cancelBtn" class="btn">Hủy</button>
+        <button type="submit" class="btn primary">Lưu</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="common.js"></script>
+  <script src="manage.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "Term Highlighter – Ghi chú cụm từ",
+  "version": "1.0.0",
+  "description": "Lưu cụm từ kèm định nghĩa, đường link và tự động highlight khi cụm từ xuất hiện trên bất kỳ trang nào.",
+  "permissions": ["storage", "contextMenus", "scripting", "activeTab"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_ui": {
+    "page": "manage.html",
+    "open_in_tab": true
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Term Highlighter",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["common.js", "content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "commands": {
+    "add-term": {
+      "suggested_key": { "default": "Alt+Shift+S" },
+      "description": "Lưu cụm từ đang bôi đen"
+    }
+  }
+}

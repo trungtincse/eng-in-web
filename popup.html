@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <title>Term Highlighter</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1>Term Highlighter</h1>
+    <label class="switch" title="Bật/tắt highlight">
+      <input type="checkbox" id="enabled" checked>
+      <span class="slider"></span>
+    </label>
+  </header>
+
+  <section id="listView">
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="Tìm cụm từ hoặc định nghĩa…">
+      <button id="addBtn" class="btn primary">+ Thêm</button>
+    </div>
+    <ul id="list"></ul>
+    <p id="empty" class="empty" hidden>
+      Chưa có cụm từ nào.<br>
+      Bôi đen một cụm từ trên trang → chuột phải → <b>Lưu cụm từ</b>,<br>
+      hoặc nhấn <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>.
+    </p>
+  </section>
+
+  <section id="formView" hidden>
+    <form id="form" autocomplete="off">
+      <h2 id="formTitle">Thêm cụm từ</h2>
+      <label>Cụm từ
+        <input name="term" required maxlength="200">
+      </label>
+      <label>Định nghĩa / ghi chú
+        <textarea name="definition" rows="5" placeholder="Nghĩa, ví dụ, ghi chú…"></textarea>
+      </label>
+      <label>Đường link
+        <input name="link" placeholder="https://…">
+      </label>
+      <label>Màu highlight
+        <div id="colors" class="colors"></div>
+      </label>
+      <p id="formErr" class="err" hidden></p>
+      <div class="actions">
+        <button type="button" id="delBtn" class="btn danger" hidden>Xóa</button>
+        <span class="sp"></span>
+        <button type="button" id="cancelBtn" class="btn">Hủy</button>
+        <button type="submit" class="btn primary">Lưu</button>
+      </div>
+    </form>
+  </section>
+
+  <footer>
+    <span id="count"></span>
+    <span id="status"></span>
+    <span class="sp"></span>
+    <button id="fullBtn" class="link-btn">Mở toàn trang ↗</button>
+    <button id="exportBtn" class="link-btn">Xuất JSON</button>
+    <button id="importBtn" class="link-btn">Nhập JSON</button>
+    <input id="importFile" type="file" accept="application/json,.json" hidden>
+  </footer>
+
+  <script src="common.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
